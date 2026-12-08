@@ -10,7 +10,7 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <title>AI Agent Security Futures | Yoad Dvir's Thought Leadership Blog</title>
+  <title>AI Agent Security Futures | Commentary by Yoad Dvir</title>
   <meta name="description" content="Original commentary on AI agent security, agentic identity, and the future of cybersecurity. By Yoad M. Dvir, Sr. Product Marketing Manager at Silverfort." />
   <meta name="keywords" content="AI agent security blog, agentic AI security, non-human identity, prompt injection, shadow AI, identity security futures, Yoad Dvir, יועד דביר" />
   <meta name="author" content="Yoad M. Dvir" />
@@ -20,7 +20,7 @@
 
   <meta property="og:title" content="AI Agent Security Futures | Yoad Dvir" />
   <meta property="og:description" content="Original commentary on AI agent security, agentic identity, and the future of cybersecurity." />
-  <meta property="og:type" content="blog" />
+  <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yoad-dvir.github.io/yoad-portfolio/blog.html" />
   <meta property="og:image" content="https://yoad-dvir.github.io/yoad-portfolio/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -95,11 +95,17 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Sora:wght@200;300;400;500;600;700;800&family=Newsreader:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+  <script>document.documentElement.classList.add('js');</script>
 
   <style>
+    /* fonts are served from this site: no request to Google Fonts */
+    @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 300 500; font-display: swap; src: url(fonts/jetbrains-mono.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Newsreader'; font-style: italic; font-weight: 300 400; font-display: swap; src: url(fonts/newsreader-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Newsreader'; font-style: normal; font-weight: 300 500; font-display: swap; src: url(fonts/newsreader.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Sora'; font-style: normal; font-weight: 200 800; font-display: swap; src: url(fonts/sora.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
@@ -120,7 +126,7 @@
       --purple-soft: rgba(168, 85, 247, 0.08);
       --text: #ededef;
       --text-secondary: #a0a0ab;
-      --text-muted: #52525b;
+      --text-muted: #8a8a96;
       --border: rgba(255, 255, 255, 0.06);
       --border-hover: rgba(255, 255, 255, 0.12);
       --font-body: 'Sora', sans-serif;
@@ -183,7 +189,7 @@
     }
 
     .nav-tag {
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       padding: 0.2rem 0.5rem; border-radius: 3px;
       background: var(--red-soft); color: var(--red);
       letter-spacing: 0.06em; text-transform: uppercase;
@@ -203,7 +209,7 @@
     .nav-links a:hover { color: var(--text); }
 
     .nav-back {
-      font-family: var(--font-mono); font-size: 0.7rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       color: var(--accent-bright); text-decoration: none;
       display: flex; align-items: center; gap: 0.3rem;
       transition: color 0.2s;
@@ -223,7 +229,7 @@
 
     .blog-header-badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       letter-spacing: 0.08em; text-transform: uppercase;
       color: var(--green); background: var(--green-soft);
       padding: 0.3rem 0.7rem; border-radius: 20px;
@@ -275,28 +281,29 @@
     }
 
     .blog-header-date {
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       color: var(--text-muted); letter-spacing: 0.06em;
     }
 
     /* ── POSTS ── */
+    .js .post { opacity: 0; transform: translateY(20px); }
     .post {
       padding: 3.5rem 0;
       border-bottom: 1px solid var(--border);
-      opacity: 0; transform: translateY(20px);
+       
       transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .post.visible { opacity: 1; transform: translateY(0); }
+    .js .post.visible { opacity: 1; transform: translateY(0); }
 
     .post-number {
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--text-muted); margin-bottom: 0.8rem;
     }
 
     .post-tag {
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       letter-spacing: 0.12em; text-transform: uppercase;
       padding: 0.2rem 0.55rem; border-radius: 3px;
       display: inline-block; margin-bottom: 1rem;
@@ -340,7 +347,7 @@
     }
 
     .post-callout-label {
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--accent-bright); margin-bottom: 0.5rem;
     }
@@ -354,7 +361,7 @@
     }
 
     .post-sources-label {
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--text-muted); margin-bottom: 0.5rem;
     }
@@ -373,7 +380,7 @@
     .sf-articles { padding: 3rem 0 1rem; position: relative; z-index: 1; }
     .sf-articles-head { margin-bottom: 2rem; }
     .sf-label {
-      font-family: var(--font-mono); font-size: 0.68rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--warm); margin-bottom: 0.8rem;
     }
@@ -410,7 +417,7 @@
     }
     .sf-badge {
       position: absolute; top: 0.7rem; left: 0.7rem;
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       text-transform: uppercase; letter-spacing: 0.08em;
       padding: 0.3rem 0.6rem; border-radius: 100px;
       background: rgba(9,9,11,0.82); color: var(--accent-bright);
@@ -424,7 +431,7 @@
     .sf-av { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-hover); flex-shrink: 0; }
     .sf-by span { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
     .sf-by b { font-size: 0.79rem; font-weight: 600; color: var(--text); }
-    .sf-by i { font-style: normal; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); letter-spacing: 0.03em; }
+    .sf-by i { font-style: normal; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.03em; }
     .sf-more {
       display: inline-block; margin-top: 1.6rem;
       font-family: var(--font-mono); font-size: 0.75rem;
@@ -436,8 +443,8 @@
       /* one gutter for every section, not just this one */
       .wrap { padding: 0 1.25rem; }
       .sf-h { font-size: 0.94rem; }
-      .sf-badge { font-size: 0.68rem !important; }
-      .sf-by i { font-size: 0.7rem; }
+      .sf-badge { font-size: 0.75rem !important; }
+      .sf-by i { font-size: 0.75rem; }
     }
 
     /* ── CTA ── */
@@ -464,7 +471,7 @@
     }
 
     .cta-btn {
-      font-family: var(--font-mono); font-size: 0.72rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       letter-spacing: 0.04em; padding: 0.65rem 1.3rem;
       text-decoration: none; border-radius: 4px;
       transition: all 0.2s; display: inline-flex;
@@ -486,7 +493,7 @@
     }
 
     .footer-copy {
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       color: var(--text-muted); letter-spacing: 0.08em;
     }
 
@@ -494,7 +501,7 @@
     .footer-links a { padding: 0.45rem 0; display: inline-block; }
 
     .footer-links a {
-      font-family: var(--font-mono); font-size: 0.65rem;
+      font-family: var(--font-mono); font-size: 0.75rem;
       color: var(--text-muted); text-decoration: none;
       letter-spacing: 0.06em; transition: color 0.2s;
     }
@@ -517,7 +524,7 @@
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
       }
-      .post { opacity: 1; transform: none; }
+      .js .post { opacity: 1; transform: none; }
     }
 
     /* ── MOBILE LEGIBILITY & TAP TARGETS ── */
@@ -527,7 +534,7 @@
       .footer { padding-left: 1.25rem; padding-right: 1.25rem; }
       .post-tag, .post-number, .post-sources-label, .post-callout-label,
       .sf-label, .footer-copy, .footer-links a,
-      .nav-tag, .cta-btn { font-size: 0.7rem !important; }
+      .nav-tag, .cta-btn { font-size: 0.75rem !important; }
       .footer-links a { display: inline-block; padding: 0.4rem 0; }
       /* WCAG 2.2 target size: source links were only 20px tall */
       .post-sources a { display: block; padding: 0.45rem 0; line-height: 1.5; }
@@ -537,9 +544,21 @@
     :where(a, button, [tabindex]):focus-visible {
       outline: 2px solid var(--accent-bright); outline-offset: 3px; border-radius: 4px;
     }
+
+    /* Dec 2026 refresh */
+    .skip-link { position: absolute; top: -100px; left: 1rem; z-index: 2000; background: var(--accent); color: #fff; padding: .7rem 1.1rem; border-radius: 0 0 6px 6px; font-size: .85rem; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+    main:focus { outline: none; }
+    .post-sources a { display: block; padding: .3rem 0; }
+    /* white on the brand blue was 3.7:1; this deeper blue is 5.2:1 */
+    .cta-btn--primary, .nav-cta { background: #2563eb; border-color: #2563eb; }
+    .cta-btn--primary:hover, .nav-cta:hover { background: #1d4ed8; }
+    .nav-links a.nav-cta { color: #fff; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="ambient">
     <div class="ambient-blob ambient-blob--1"></div>
@@ -547,22 +566,25 @@
   </div>
 
   <!-- NAV -->
-  <nav>
+  <nav aria-label="Main">
     <div class="nav-left">
       <a href="index.html" class="nav-brand">
-        <img src="avatar.jpg" alt="Yoad Dvir" class="nav-avatar" width="32" height="32" loading="eager" />
+        <img src="avatar.jpg" alt="" class="nav-avatar" width="32" height="32" loading="eager" />
         <span class="nav-name">Yoad Dvir</span>
       </a>
       <span class="nav-tag">Blog</span>
     </div>
     <ul class="nav-links">
-      <li><a href="index.html#roles">Roles</a></li>
+      <li><a href="index.html#content">Work</a></li>
       <li><a href="index.html#articles">Writing</a></li>
+      <li><a href="index.html#speaking">Speaking</a></li>
       <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#connect">Contact</a></li>
       <li><a href="index.html" class="nav-back">&larr; Home</a></li>
     </ul>
   </nav>
 
+  <main id="main" tabindex="-1">
   <!-- BLOG HEADER -->
   <section class="blog-header" style="position:relative;z-index:1;">
     <div class="wrap">
@@ -571,7 +593,7 @@
       <p class="blog-header-desc">Original commentary on the trends reshaping cybersecurity. Where AI agents meet identity, philosophy meets the command line, and the future meets the unprepared.</p>
       <div class="blog-header-meta">
         <div class="blog-header-author">
-          <img src="avatar.jpg" alt="Yoad Dvir" width="28" height="28" />
+          <img src="avatar.jpg" alt="" width="28" height="28" />
           <span>Yoad M. Dvir</span>
         </div>
         <span class="blog-header-date">May 24, 2026</span>
@@ -742,13 +764,13 @@
       <div class="sf-grid">
         <a href="https://www.silverfort.com/blog/the-identity-underground-community-shares-research-on-the-identity-security-consolidation-wave/" target="_blank" rel="noopener" class="sf-card">
           <span class="sf-shot">
-            <img src="articles/idu-consolidation.jpg" alt="Screenshot of the Silverfort blog post &#x27;&#x27;The Identity Underground&#x27; community shares research on the Identity Security consolidation wave&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
+            <img src="articles/idu-consolidation.webp" srcset="articles/idu-consolidation-520.webp 520w, articles/idu-consolidation.webp 1040w" sizes="(max-width: 700px) 92vw, 640px" alt="Screenshot of the Silverfort blog post &#x27;&#x27;The Identity Underground&#x27; community shares research on the Identity Security consolidation wave&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
             <span class="sf-badge">Community Research</span>
           </span>
           <span class="sf-body">
             <span class="sf-h">&#39;The Identity Underground&#39; community shares research on the Identity Security consolidation wave</span>
             <span class="sf-by">
-              <img src="avatar.jpg" alt="" aria-hidden="true" class="sf-av" width="96" height="96" loading="lazy" />
+              <img src="avatar.jpg" alt="" class="sf-av" width="96" height="96" loading="lazy" />
               <span><b>Yoad Dvir</b><i>Jan 20, 2026 &middot; Silverfort</i></span>
             </span>
           </span>
@@ -756,13 +778,13 @@
 
         <a href="https://www.silverfort.com/blog/trick-or-scheme-a-conversation-with-ido-halevi-on-ai-agent-security/" target="_blank" rel="noopener" class="sf-card">
           <span class="sf-shot">
-            <img src="articles/trick-or-scheme.jpg" alt="Screenshot of the Silverfort blog post &#x27;Trick or Scheme? A Conversation with Ido Halevi on AI Agent Security&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
+            <img src="articles/trick-or-scheme.webp" srcset="articles/trick-or-scheme-520.webp 520w, articles/trick-or-scheme.webp 1040w" sizes="(max-width: 700px) 92vw, 640px" alt="Screenshot of the Silverfort blog post &#x27;Trick or Scheme? A Conversation with Ido Halevi on AI Agent Security&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
             <span class="sf-badge">AI Agents</span>
           </span>
           <span class="sf-body">
             <span class="sf-h">Trick or Scheme? A Conversation with Ido Halevi on AI Agent Security</span>
             <span class="sf-by">
-              <img src="avatar.jpg" alt="" aria-hidden="true" class="sf-av" width="96" height="96" loading="lazy" />
+              <img src="avatar.jpg" alt="" class="sf-av" width="96" height="96" loading="lazy" />
               <span><b>Yoad Dvir</b><i>Oct 30, 2025 &middot; Silverfort</i></span>
             </span>
           </span>
@@ -770,13 +792,13 @@
 
         <a href="https://www.silverfort.com/blog/its-the-identity-stupid-a-conversation-with-identity-security-expert-abbas-kudrati/" target="_blank" rel="noopener" class="sf-card">
           <span class="sf-shot">
-            <img src="articles/its-the-identity.jpg" alt="Screenshot of the Silverfort blog post &#x27;&#x27;It&#x27;s the identity, stupid&#x27;: A conversation with identity security expert Abbas Kudrati&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
+            <img src="articles/its-the-identity.webp" srcset="articles/its-the-identity-520.webp 520w, articles/its-the-identity.webp 1040w" sizes="(max-width: 700px) 92vw, 640px" alt="Screenshot of the Silverfort blog post &#x27;&#x27;It&#x27;s the identity, stupid&#x27;: A conversation with identity security expert Abbas Kudrati&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
             <span class="sf-badge">Interview</span>
           </span>
           <span class="sf-body">
             <span class="sf-h">&quot;It&#39;s the identity, stupid&quot;: A conversation with identity security expert Abbas Kudrati</span>
             <span class="sf-by">
-              <img src="avatar.jpg" alt="" aria-hidden="true" class="sf-av" width="96" height="96" loading="lazy" />
+              <img src="avatar.jpg" alt="" class="sf-av" width="96" height="96" loading="lazy" />
               <span><b>Yoad Dvir</b><i>Mar 27, 2025 &middot; Silverfort</i></span>
             </span>
           </span>
@@ -784,13 +806,13 @@
 
         <a href="https://www.silverfort.com/blog/do-you-have-all-the-identity-security-signals-and-controls-to-make-ssf-caep-work/" target="_blank" rel="noopener" class="sf-card">
           <span class="sf-shot">
-            <img src="articles/ssf-caep.jpg" alt="Screenshot of the Silverfort blog post &#x27;Do you have all the identity security signals and controls to make SSF/CAEP work?&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
+            <img src="articles/ssf-caep.webp" srcset="articles/ssf-caep-520.webp 520w, articles/ssf-caep.webp 1040w" sizes="(max-width: 700px) 92vw, 640px" alt="Screenshot of the Silverfort blog post &#x27;Do you have all the identity security signals and controls to make SSF/CAEP work?&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
             <span class="sf-badge">Standards</span>
           </span>
           <span class="sf-body">
             <span class="sf-h">Do you have all the identity security signals and controls to make SSF/CAEP work?</span>
             <span class="sf-by">
-              <img src="avatar.jpg" alt="" aria-hidden="true" class="sf-av" width="96" height="96" loading="lazy" />
+              <img src="avatar.jpg" alt="" class="sf-av" width="96" height="96" loading="lazy" />
               <span><b>Yoad Dvir</b><i>Nov 19, 2024 &middot; Silverfort</i></span>
             </span>
           </span>
@@ -798,13 +820,13 @@
 
         <a href="https://www.silverfort.com/blog/introducing-silverforts-identity-first-incident-response-block-lateral-movement-detect-compromised-accounts-and-accelerate-recovery/" target="_blank" rel="noopener" class="sf-card">
           <span class="sf-shot">
-            <img src="articles/identity-first-ir.jpg" alt="Screenshot of the Silverfort blog post &#x27;Introducing Silverfort&#x27;s Identity-First Incident Response&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
+            <img src="articles/identity-first-ir.webp" srcset="articles/identity-first-ir-520.webp 520w, articles/identity-first-ir.webp 1040w" sizes="(max-width: 700px) 92vw, 640px" alt="Screenshot of the Silverfort blog post &#x27;Introducing Silverfort&#x27;s Identity-First Incident Response&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
             <span class="sf-badge">Launch</span>
           </span>
           <span class="sf-body">
             <span class="sf-h">Introducing Silverfort&#39;s Identity-First Incident Response</span>
             <span class="sf-by">
-              <img src="avatar.jpg" alt="" aria-hidden="true" class="sf-av" width="96" height="96" loading="lazy" />
+              <img src="avatar.jpg" alt="" class="sf-av" width="96" height="96" loading="lazy" />
               <span><b>Yoad Dvir</b><i>Sep 30, 2024 &middot; Silverfort</i></span>
             </span>
           </span>
@@ -812,13 +834,13 @@
 
         <a href="https://www.silverfort.com/blog/understanding-the-security-risks-of-ntlm/" target="_blank" rel="noopener" class="sf-card">
           <span class="sf-shot">
-            <img src="articles/ntlm.jpg" alt="Screenshot of the Silverfort blog post &#x27;Understanding the Security Risks of NTLM&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
+            <img src="articles/ntlm.webp" srcset="articles/ntlm-520.webp 520w, articles/ntlm.webp 1040w" sizes="(max-width: 700px) 92vw, 640px" alt="Screenshot of the Silverfort blog post &#x27;Understanding the Security Risks of NTLM&#x27;, written by Yoad Dvir" width="1040" height="585" loading="lazy" />
             <span class="sf-badge">Threat Research</span>
           </span>
           <span class="sf-body">
             <span class="sf-h">Understanding the Security Risks of NTLM</span>
             <span class="sf-by">
-              <img src="avatar.jpg" alt="" aria-hidden="true" class="sf-av" width="96" height="96" loading="lazy" />
+              <img src="avatar.jpg" alt="" class="sf-av" width="96" height="96" loading="lazy" />
               <span><b>Yoad Dvir</b><i>Aug 15, 2024 &middot; Silverfort</i></span>
             </span>
           </span>
@@ -836,16 +858,21 @@
       <p>I write about AI agent security, identity, and the future of cybersecurity. Let's connect.</p>
       <div class="blog-cta-links">
         <a href="https://www.linkedin.com/in/yoaddvir/" target="_blank" rel="noopener" class="cta-btn cta-btn--primary">Connect on LinkedIn</a>
+        <a href="index.html#connect" class="cta-btn cta-btn--ghost">Email or message me</a>
         <a href="index.html" class="cta-btn cta-btn--ghost">&larr; Back to Home</a>
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer class="footer">
     <div class="footer-inner">
       <span class="footer-copy">&copy; 2026 Yoad M. Dvir</span>
       <div class="footer-links">
         <a href="index.html">Home</a>
+        <a href="index.html#content">Work</a>
+        <a href="index.html#connect">Contact</a>
         <a href="https://www.linkedin.com/in/yoaddvir/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://www.silverfort.com" target="_blank" rel="noopener">Silverfort</a>
       </div>
