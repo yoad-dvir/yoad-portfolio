@@ -153,3 +153,40 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     }
   });
 });
+
+/* ── 3D: cards lean towards the pointer (mouse and pen only; never with reduced motion) ── */
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.content-card, .article-card, .trend-card, .dream-product').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.classList.add('is-tilting');
+      el.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateZ(12px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('is-tilting'); el.style.transform = ''; });
+  });
+})();
+
+/* ── 3D scenes (hero orbit, Dream globe): loaded once the page is ready, and only on a real graphics chip ── */
+(() => {
+  if (!document.querySelector('canvas[data-3d]')) return;
+  const hasGpu = () => {
+    try {
+      const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+      if (!gl) return false;
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : '';
+      return !/swiftshader|llvmpipe|software|basic render/i.test(name);
+    } catch (e) { return false; }
+  };
+  const load = () => {
+    if (!hasGpu()) { document.documentElement.classList.add('no-3d'); return; }
+    const s = document.createElement('script'); s.src = 'scene3d.js'; s.async = true;
+    s.onerror = () => document.documentElement.classList.add('no-3d');
+    document.body.appendChild(s);
+  };
+  const whenIdle = () => ('requestIdleCallback' in window) ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 300);
+  if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle);
+})();
